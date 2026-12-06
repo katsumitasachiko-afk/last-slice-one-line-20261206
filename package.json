@@ -1,0 +1,9 @@
+{
+  "name": "last-slice-one-line-20261206",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  }
+}
