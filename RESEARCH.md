@@ -367,3 +367,246 @@ Tidak ada komentar sesudah penutup yang menerangkan leluconnya.
   pemilihan lokasi sungguh diperiksa.
 - Inisialisasi git dan commit semua file repo setelah validasi lokal.
   Tidak ada remote pada handoff ini.
+
+## 9. Uji bahasa lanjutan — kandidat Inggris dan keputusan revisi
+
+Tanggal: **6 Desember 2026**. Bagian ini ditulis dan disimpan sebelum payload
+direvisi. Bagian 1–8 dipertahankan sebagai catatan sesi pertama; penyebutan
+"final C10" dan spesifikasi C10 di sana adalah keputusan historis yang
+**digantikan keputusan pada bagian 9 ini**.
+
+### 9.1. Dasar pembandingan dan batas bukti
+
+Seluruh RESEARCH sesi pertama (369 baris) dan `rules-full.txt` (67 baris)
+dibaca kembali, termasuk urutan K1–K5 dan aturan kriteria pertama yang
+berbeda. Brief berbahasa Inggris menyebut **"lands instantly"**, persona
+**"a comedy club booker"**, dan **"the winning line is read out on make.fun's
+channels"**. Rules yang dibaca tidak menetapkan bahasa Inggris wajib.
+Konteks audiens berbahasa Inggris berasal dari tugas lanjutan pengguna;
+tidak ada pengukuran demografi kanal yang diklaim di sini.
+
+**Seluruh skor di bagian ini adalah penilaian editorial Sol, skala 1–5,
+bukan skor z-ai/glm-5.3-flash, hasil uji penonton, atau bukti kemenangan.**
+Tidak ada panggilan model juri, eksperimen A/B, atau pengambilan leaderboard
+baru dalam sesi ini. Snapshot blind di bagian 2 tetap snapshot historis;
+tidak ada teks rival atau pemenang baru yang diketahui. Kemampuan multibahasa
+model tidak membuktikan kesetaraan timing komedi kedua bahasa, dan brief
+Inggris juga tidak membuktikan adanya penalti otomatis terhadap Indonesia.
+
+Tujuan editorialnya: memilih baris yang paling langsung memenuhi brief dan
+dapat dibacakan kepada audiens Inggris. Keuntungan bahasa dipertimbangkan
+bersama mekanisme lelucon; tidak diberi bonus angka tersendiri. Total /25
+hanya membantu membaca tabel, bukan rumus keputusan pairwise.
+
+### 9.2. Delapan kandidat Inggris lengkap
+
+Semua kandidat memakai **I'm**, menyebut **the last pizza slice left in the
+box**, dan memusatkan adegan pada satu tindakan atau benda. Kata *left*
+menetapkan irisan yang tersisa, bukan narator manusia. Kotak adalah lokasi
+wajib; detail tambahan yang menjadi pusat tiap lelucon dicatat di bawah.
+Tidak ada daftar lampu, jam, topping, dan tangan dalam satu kandidat.
+
+Hitungan berikut dihitung dengan Python pada string persis di bawah.
+Seluruh teks ASCII yang valid UTF-8, sehingga karakter sama dengan byte.
+Kolom `+LF` memasukkan satu newline akhir dan semuanya **<=140**.
+
+| Kandidat | Karakter teks | +LF | K1 | K2 | K3 | K4 | K5 | Total /25 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| E1 | 98 | 99 | 5 | 3 | 5 | 5 | 4 | 22 |
+| E2 | 113 | 114 | 5 | 3 | 5 | 5 | 4 | 22 |
+| **E3** | **96** | **97** | **5** | **4** | **5** | **4** | **4** | **22** |
+| E4 | 97 | 98 | 5 | 4 | 4 | 4 | 3 | 20 |
+| E5 | 100 | 101 | 5 | 4 | 5 | 4 | 3 | 21 |
+| E6 | 113 | 114 | 5 | 3 | 4 | 5 | 4 | 21 |
+| E7 | 111 | 112 | 5 | 3 | 4 | 5 | 3 | 20 |
+| E8 | 98 | 99 | 5 | 3 | 5 | 5 | 3 | 21 |
+
+#### E1 — adaptasi langsung C10: kenyang, tutup, kuku
+
+> I'm the last pizza slice left in the box; he said he was full, closed the lid, then bit his nails.
+
+Detail pusat: orang menutup tutup sebelum menggigit kuku. *Full* dan *bit his
+nails* mudah dipahami dalam bahasa Inggris; **nails** tetap menjadi ujung.
+Namun menggigit kuku adalah kebiasaan, sering diasosiasikan dengan gugup,
+bukan bukti masih lapar. Pembaca perlu menerima bahwa si irisan menghitung
+semua gigitan sebagai pesaing makanan. Itulah batas K2, meskipun K1, suara,
+dan rangkaian gerak jelas. Kekhawatiran ini juga berlaku untuk C10.
+
+#### E2 — C10 dengan idiom kapasitas makan
+
+> I'm the last pizza slice left in the box; he said he was full, shut the lid, then found room for his fingernails.
+
+Detail pusat sama dengan E1. **Found room for** lazim dipakai untuk makanan
+tambahan; **fingernails** memperjelas kuku jari, bukan paku. Rumusan ini lebih
+tajam daripada E1 karena si irisan secara sinis menempatkan kuku sebagai
+menu. Namun hiperbola itu tidak menghilangkan keberatan bahwa kebiasaan
+menggigit kuku tidak bergantung pada kenyang. Skor bulat K2 tetap 3;
+perbaikan kecil terhadap E1 tidak otomatis menjadi satu tingkat penuh.
+
+#### E3 — nanas dipungut; irisan menjadi kemasan
+
+> I'm the last pizza slice left in the box; they ate my pineapple. Apparently I was the packaging.
+
+Detail pusat: nanasnya dimakan sementara irisannya tetap di kotak. Dugaan
+mudahnya adalah menyalahkan topping; yang terjadi justru topping diinginkan.
+**The packaging** lalu mengubah kedudukan pizza dari hidangan menjadi
+pembungkus hidangan. Si irisan menilai penghinaan itu dengan suara datar,
+dan kata pembalik berada paling akhir. Kotak membuat perbandingan kemasan
+mudah dibayangkan, tetapi aksinya kurang terperinci daripada tutup pada C10,
+sehingga K4 hanya 4. Sudut nanas cukup lazim; K5 4 menilai pembalikan
+fungsinya, bukan mengklaim premis nanas baru atau belum pernah ditulis.
+
+#### E4 — kesopanan menjadi warisan keluarga
+
+> I'm the last pizza slice left in the box; six people said 'after you.' Now I'm a family heirloom.
+
+Detail pusat: enam orang saling mempersilakan di kotak yang sama. Giliran
+yang tak selesai berubah menjadi barang turun-temurun, dengan **heirloom**
+sebagai punch. Ada kejutan waktu yang cukup tajam untuk K2 4, tetapi lompatan
+ke beberapa generasi terasa disusun, sehingga suara K3 4. Kesopanan yang
+mengabadikan potongan terakhir masih dekat dengan sudut otomatis; K5 3.
+
+#### E5 — apartemen setelah teman seloyang dimakan
+
+> I'm the last pizza slice left in the box; my seven roommates got eaten. Finally, affordable housing.
+
+Detail pusat: kotak yang kini dihuni satu irisan setelah tujuh lainnya
+dimakan. **Affordable housing** mengganti cerita penyintas dengan masalah
+tempat tinggal; suara singkat dan penutup jelas. Namun kata *roommates*
+sudah menuntun ke properti, dan keluhan biaya hunian merupakan bahan komedi
+yang mudah dikenali. K2 4 mengakui pembalikan, sedangkan K5 3 membatasi
+klaim kesegarannya. Kotak berfungsi sebagai apartemen; tidak memerlukan
+loyang tambahan di dalam kotak.
+
+#### E6 — saksi gosip di balik lakban
+
+> I'm the last pizza slice left in the box; I heard the office gossip. They taped the lid shut. Witness protection.
+
+Detail pusat: tutup dilakban setelah gosip kantor. **Witness protection**
+memberi fungsi kedua pada kotak tertutup, tetapi *gossip* dan *taped shut*
+sudah menyiapkan punch itu. Tiga ketukan sesudah pengenalan membuatnya
+lebih terasa seperti adegan yang diberi label daripada satu celetukan;
+K2 3 dan K3 4. K4 5 untuk aksi tutup yang spesifik; K5 4 karena beralih
+dari ratapan makanan ke rahasia manusia.
+
+#### E7 — meja plastik mendapat rumah baru
+
+> I'm the last pizza slice left in the box; they kept my plastic table for Barbie. Even my furniture got adopted.
+
+Detail pusat: meja plastik kotak pizza disimpan untuk boneka Barbie. Motif
+ini membuat pemindahan meja lebih masuk akal daripada membawanya tanpa
+alasan pada C9. **Adopted** menyindir perabot yang lebih diterima daripada
+pemiliknya, tetapi *for Barbie* sudah membocorkan rumah baru dan kalimat
+akhir mengulang akibatnya. K2 3, K3 4; detail benda spesifik memberi K4 5.
+Perbandingan tetap dekat dengan keluhan tidak dipilih, sehingga K5 3.
+
+#### E8 — lampu kulkas sebagai sidang pembebasan
+
+> I'm the last pizza slice left in the box; the fridge light keeps coming on for my parole hearings.
+
+Detail pusat: lampu kulkas yang berulang kali menyala. **Parole hearings**
+memberi pembicara sikap narapidana yang menunggu keputusan, tetapi kotak
+sebagai penjara dan buka-kulkas sebagai seleksi ulang cukup mudah dibaca.
+Suaranya ringkas dan detail visual kuat; K2 dan K5 tetap 3 karena kedekatan
+dengan trope audisi/penantian pada C2.
+
+### 9.3. Pilihan Inggris terbaik: E3
+
+**E3 — 96 karakter teks, 97 karakter/byte dengan satu LF:**
+
+> I'm the last pizza slice left in the box; they ate my pineapple. Apparently I was the packaging.
+
+Urutan penilaian menentukan pilihan, bukan total: E3 mengungguli E1, E2,
+E6, E7, dan E8 pada **K2**, setelah K1 sama-sama 5. Terhadap E4 yang juga
+K2 4, E3 unggul pada **K3**: kesimpulan datarnya muncul dari kejadian yang
+baru dilihat, sedangkan warisan keluarga membutuhkan lompatan waktu.
+Terhadap E5, K1–K4 sama; **K5** memihak pembalikan makanan-menjadi-kemasan
+dibanding punch biaya hunian yang lebih siap pakai. Ini pemilihan editorial
+antardraf, bukan simulasi verdict GLM.
+
+E3 tidak memerlukan pendengar menganggap menggigit kuku sebagai makan.
+Topping benar-benar dimakan dan badan pizza benar-benar ditinggal;
+metafora **packaging** muncul langsung dari hubungan fisik itu. Kalimat
+terakhir adalah punch, dengan **packaging** sebagai kata terakhir dan
+tanpa penjelasan sesudahnya.
+
+### 9.4. Head-to-head C10 versus E3, K1–K5 berurutan
+
+**C10, 112 karakter teks / 113 dengan LF:**
+
+> Aku irisan pizza terakhir yang ditinggal di kotak; dia bilang kenyang, menurunkan tutupnya, lalu menggigit kuku.
+
+**E3, 96 karakter teks / 97 dengan LF:**
+
+> I'm the last pizza slice left in the box; they ate my pineapple. Apparently I was the packaging.
+
+| Urutan | C10 | E3 | Perbandingan editorial pada brief dan konteks pembacaan ini |
+| --- | ---: | ---: | --- |
+| K1 — irisan terakhir tak diambil di kotak | 5 | 5 | Sama-sama eksplisit orang pertama, pizza, terakhir, tersisa, dan kotak. Bahasa Indonesia tetap memenuhi subjek; tidak ada penalti bahasa pada K1. |
+| **K2 — wit yang langsung kena** | **3** | **4** | **Perbedaan pertama: E3.** Nanas dimakan membalik dugaan topping ditolak; *packaging* mengganti fungsi si irisan. C10 memerlukan tafsir bahwa kebiasaan menggigit kuku berarti masih menyediakan tempat untuk makanan, meski kenyang dan kebiasaan itu bisa berjalan bersamaan. Bahasa Inggris E3 juga langsung tersedia bagi audiens Inggris tanpa terjemahan punch. |
+| K3 — satu suara, satu baris, punch akhir | 5 | 5 | Keduanya satu narator dan menaruh kata pembalik di akhir: *kuku* / *packaging*. Dua kalimat pendek E3 tetap satu baris dan satu celetukan; tidak ada epilog yang menguraikan punch. |
+| K4 — detail konkret | 5 | 4 | **C10 unggul.** Gerak menurunkan tutup lalu menggigit kuku lebih terperinci. E3 punya satu aksi topping dimakan dan kotak sebagai lokasi; cukup konkret, tetapi kurang berupa rangkaian gerak. |
+| K5 — kesegaran | 4 | 4 | C10 menjauh dari keju/dingin/cinta; E3 memakai nanas yang lazim tetapi memutar hubungan makanan dan kemasan. Keduanya punya risiko dikenali sebagai pola komedi yang sudah ada; tidak ada data rival untuk memastikan kebaruan. |
+
+**K2 C10 sebelumnya 4 pada bagian 6–7; penilaian lanjutan ini menjadi 3.**
+Ini revisi penilaian editorial setelah menguji asumsi inti lelucon secara
+lebih kritis, bukan skor baru dari model. Bahkan bagi pembaca fasih
+Indonesia, kenyang tidak meniadakan kebiasaan menggigit kuku; versi Inggris
+langsung E1 memperlihatkan kelemahan yang sama. Konteks audiens Inggris
+menambah kebutuhan menerjemahkan C10, tetapi tidak menjadi alasan untuk
+mengasumsikan model gagal memahami bahasanya. Bagian 6–7 tetap utuh agar
+perubahan penilaian ini dapat dilacak.
+
+Aturan **kriteria pertama yang berbeda** memihak E3 pada K2. Keunggulan
+C10 satu tingkat pada K4 tidak jauh lebih besar daripada selisih K2,
+sehingga tidak membalik keputusan. Total kontekstual keduanya kebetulan
+**22/25**; angka yang sama tidak berarti hasil head-to-head harus seri.
+Tidak ada margin atau probabilitas menang GLM yang direka dari tabel ini.
+
+Keputusan ini peka terhadap penilaian K2: **jika K2 C10 tetap dinilai 4
+seperti sesi pertama**, K1–K3 akan sama dan C10 menang pada K4 menurut
+aturan urutan tersebut. Jadi alasan memilih E3 bergantung pada kritik
+substantif terhadap lelucon kuku di atas, ditambah kesesuaian pembacaan
+untuk audiens Inggris; bukan keunggulan yang dibuktikan oleh hitungan skor.
+
+### 9.5. Uji bahasa, idiom, dan pembacaan di kanal
+
+1. **Apakah kuku langsung kena dalam bahasa Inggris?** *Bit his nails*
+   langsung dipahami sebagai kebiasaan menggigit kuku, dengan kemungkinan
+   asosiasi gugup. Pembaca belum tentu membacanya sebagai pilihan menu
+   setelah mengaku kenyang. GLM multibahasa dapat memahami kedua bentuk;
+   belum ada uji yang menunjukkan versi mana akan dipilihnya. Kelemahan
+   semantiknya bertahan dalam E1, sehingga terjemahan saja belum cukup.
+2. **Apakah C10 berfungsi saat dibacakan di kanal berbahasa Inggris?**
+   Ia berfungsi bagi pendengar yang mengerti Indonesia. Pendengar yang
+   hanya mengerti Inggris memerlukan terjemahan atau pengantar; kata
+   *kuku* sendiri tidak memberi punch kepada mereka. E3 dapat langsung
+   dibacakan sebagaimana dikirim. Ini alasan kesesuaian distribusi yang
+   nyata dalam konteks tugas, bukan syarat bahasa tersembunyi pada gate
+   atau bukti bias model yang telah diamati.
+3. **Adakah kata Inggris yang lebih tajam?** *Full* sendiri setara dengan
+   *kenyang* dalam adegan ini; tidak ada makna ganda baru yang perlu
+   diklaim. E2 memakai idiom makan **found room for** agar **fingernails**
+   menempati slot makanan tambahan, lebih sengat daripada E1. Namun E3
+   menawarkan pembalikan fungsi dengan kata biasa **packaging**: si
+   irisan dianggap pembungkus bagi nanasnya. Punch itu mudah diucapkan,
+   tidak bergantung pada ejaan, tanda kutip, atau penjelasan idiom sesudahnya.
+
+### 9.6. Keputusan dan penerapan lokal
+
+**GANTI C10 dengan E3 berbahasa Inggris.** Secara editorial saya menilai
+E3 sebagai pilihan dengan peluang lebih baik untuk konteks brief dan
+audiens ini: mekanisme pembalikannya lebih langsung pada K2 dan bisa
+dibacakan dalam bahasa audiens. Ini hipotesis pilihan yang lebih kuat,
+**bukan bukti bahwa peluang menang terukur meningkat**. Tidak ada hasil
+juri, kemenangan, persentase peluang, atau penalti bahasa resmi yang
+dapat diturunkan dari skor buatan sendiri.
+
+Setelah bagian ini tersimpan, terapkan **E3 + tepat satu LF** pada
+`line.txt` dan `LINE.md` secara byte-identik, perbarui kutipan/hitungan
+README, lalu jalankan ulang pemeriksaan lokal dan catat hasil baru di
+`VALIDATION.md`. `main.ts` dapat membaca payload baru tanpa perubahan kode.
+Validator lama mengunci hash riset awal dan C10; pemeriksaan lanjutan harus
+tetap membuktikan bagian 1–8 utuh, memverifikasi seluruh delapan kandidat
+Inggris beserta skor, dan memeriksa E3 sebagai payload terpilih. Akhiri dengan
+commit lokal atas perubahan yang diminta pengguna.

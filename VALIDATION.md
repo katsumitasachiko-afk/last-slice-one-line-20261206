@@ -1,6 +1,6 @@
-# Validasi lokal — 6 Desember 2026
+# Validasi lokal — revisi bahasa, 6 Desember 2026
 
-Validasi akhir: **2026-12-06 02:17:31 UTC / 09:17:31 WIB**.
+Validasi akhir payload E3: **2026-12-06 02:29:57 UTC / 09:29:57 WIB**.
 Runtime aktual **Node.js v22.23.5**, dari binary lokal yang sudah tersedia:
 
 ```text
@@ -12,27 +12,33 @@ di atas secara eksplisit. Tidak ada runtime atau dependensi yang diunduh.
 
 ## Payload
 
-> Aku irisan pizza terakhir yang ditinggal di kotak; dia bilang kenyang, menurunkan tutupnya, lalu menggigit kuku.
+> I'm the last pizza slice left in the box; they ate my pineapple. Apparently I was the packaging.
 
 | Pemeriksaan | Hasil aktual |
 | --- | --- |
-| Panjang teks tanpa LF | **112 karakter / 112 byte** |
-| Panjang file lengkap | **113 karakter / 113 byte** |
-| `wc -m line.txt` | **113**, <=140 termasuk LF |
+| Panjang teks tanpa LF | **96 karakter / 96 byte** |
+| Panjang file lengkap | **97 karakter / 97 byte** |
+| `wc -m line.txt` | **97**, <=140 termasuk LF |
 | UTF-8 strict | Lolos |
 | Newline | Tepat **1 LF**, hanya di akhir |
 | CR / BOM | Tidak ada |
 | Payload non-whitespace, spasi awal/akhir | Lolos; tidak ada spasi luar |
 | `LINE.md` dibanding `line.txt` | Byte-identical |
-| Kesesuaian final dengan kandidat riset | Sama persis dengan **C10 + LF** |
-| Sepuluh panjang kandidat dan penjumlahan skor | **10/10** sesuai tabel; semuanya <=140 termasuk LF |
+| Mode sumber `line.txt` dan `LINE.md` | Keduanya **0644** |
+| Kesesuaian final dengan kandidat riset | Sama persis dengan **E3 + LF** di bagian 9 |
+| Panjang kandidat awal dan penjumlahan skor | **10/10** sesuai tabel bagian 6; semuanya <=140 termasuk LF |
+| Panjang kandidat Inggris dan penjumlahan skor | **8/8** sesuai tabel bagian 9; semuanya <=140 termasuk LF |
 | Badge README | Slug kompetisi pertama, lalu rank dan reward dengan owner/repo yang diminta |
 | Claim wallet / MIT / package ESM | Sesuai |
+
+Pemeriksaan awal sesi lanjutan berhenti pada mode kedua berkas sumber
+**0660**, sebelum proses runtime dijalankan. Keduanya disetel menjadi
+**0644**; pemeriksaan lengkap kemudian lulus seperti tercatat di sini.
 
 SHA-256 `line.txt`, `LINE.md`, semua file output, dan semua stdout run akhir:
 
 ```text
-ae637d120ddc0695fc463ee5c5052a92fbc8792d7bedd39950c160b7cc1cdd6e
+9ca14d9d2d2d423e156087861e38c0b151ff3d9304ace08f11fdb92048ea0b11
 ```
 
 ## Empat proses uji akhir
@@ -45,13 +51,13 @@ environment lain dari shell agen.
 
 | Kasus | Cwd | Umask | Mode output | Waktu |
 | --- | --- | --- | --- | ---: |
-| Independen 1, direktori output kosong | `/` | `022` | **0644** | 0,119779 s |
-| Independen 2, direktori berbeda dan kosong | `/` | `077` | **0644** | 0,084841 s |
-| Menimpa output lama dengan mode awal 0600 | `/` | `077` | **0644** | 0,101166 s |
-| Fallback `./entry.txt`, variabel output tidak diset | Direktori tes kosong tersendiri | `077` | **0644** | 0,101256 s |
+| Independen 1, direktori output kosong | `/` | `022` | **0644** | 0,222063 s |
+| Independen 2, direktori berbeda dan kosong | `/` | `077` | **0644** | 0,100459 s |
+| Menimpa output lama dengan mode awal 0600 | `/` | `077` | **0644** | 0,092039 s |
+| Fallback `./entry.txt`, variabel output tidak diset | Direktori tes kosong tersendiri | `077` | **0644** | 0,096543 s |
 
-**Keempatnya exit 0**, stdout **113 byte**, stderr **0 byte**. Satu-satunya
-file dalam setiap direktori output adalah `entry.txt` (**113 byte**).
+**Keempatnya exit 0**, stdout **97 byte**, stderr **0 byte**. Satu-satunya
+file dalam setiap direktori output adalah `entry.txt` (**97 byte**).
 Untuk **setiap** kasus, perintah `diff -u` pada file output terhadap `line.txt`
 dan pada stdout tersimpan terhadap `line.txt` keduanya **exit 0**, tanpa
 stdout/stderr diff. Dua run independen dan seluruh kasus tambahan memiliki
@@ -59,11 +65,12 @@ hash yang sama; hasil deterministik.
 
 ## Revisi main.ts dan batas pemeriksaan
 
-`main.ts` ditulis dari nol, lalu diuji dan diedit dalam **pesan assistant
+Dalam sesi awal, `main.ts` ditulis dari nol, lalu diuji dan diedit dalam **pesan assistant
 terpisah**. Smoke run awal membuktikan byte benar dan stderr kosong, tetapi
 `writeFileSync(..., {mode: 0o644})` saja menghasilkan **0600** di bawah umask
 077. Revisi menambahkan `chmodSync(artifactFile, 0o644)` sesudah penulisan.
-Empat kasus akhir di atas memakai revisi tersebut dan semuanya 0644.
+Sesi uji bahasa mempertahankan kode itu dan mengganti payload menjadi E3.
+Empat proses baru di atas memakai kode tersebut dan semuanya 0644.
 
 SHA-256 `main.ts` yang diuji:
 
@@ -91,9 +98,17 @@ ulang. Hash riset pada saat itu:
 f60e63f429c1726684d59197669d1a2e5dad9763bd3548fc9a89da9f5052446a
 ```
 
-Hash itu **tetap sama** pada validasi akhir. Respons leaderboard tersimpan
-tetap berisi `entries: []`, `metrics_withheld: true`, dan
-`phase.scores_visible: false`; SHA-256 respons:
+Pada validasi lanjutan, **seluruh bagian 1–8 tetap byte-identik** dengan
+21.750 byte dan hash di atas. Bagian 9 telah disimpan sebelum penggantian
+payload; hash seluruh riset yang menyertakan bagian 9 saat diuji:
+
+```text
+6070b252dd98a0993663dd4146671ea3349b291f3b1c251d3d74d36ab64994ca
+```
+
+Respons leaderboard historis yang tersimpan tetap berisi `entries: []`,
+`metrics_withheld: true`, dan `phase.scores_visible: false`; tidak ada fetch
+baru dalam sesi uji bahasa. SHA-256 respons tersimpan:
 
 ```text
 2835194fe2ea68abf1a739bfd6469a48c79d2de91aaf81f2528e9c13e862fa15
@@ -101,7 +116,11 @@ tetap berisi `entries: []`, `metrics_withheld: true`, dan
 
 ## Reproduksi dan bukti yang dipertahankan
 
-Checker lokal ditulis sendiri di work dir, terpisah dari program entri:
+Checker lokal di work dir diperbarui untuk memverifikasi E3, delapan
+kandidat Inggris beserta skor, dan hash bagian 1–8; ia tidak lagi mengunci
+seluruh dokumen riset atau payload pada C10. Pemeriksaan badge, wallet,
+lisensi, karakter, newline, diff, permission, dan empat kasus runtime tetap
+dijalankan. Checker terpisah dari program entri:
 
 ```sh
 python3 ../last-slice-one-line-20261206-work/verify-local.py
@@ -110,10 +129,12 @@ python3 ../last-slice-one-line-20261206-work/verify-local.py
 Bukti run akhir tersimpan di:
 
 ```text
-../last-slice-one-line-20261206-work/validation-euxwe0lx/results.json
+../last-slice-one-line-20261206-work/validation-hov69d35/results.json
 ```
 
 Di direktori yang sama terdapat empat subdirektori kasus dengan
 `output/entry.txt`, `stdout.bin`, dan `stderr.bin`. File riset sumber,
 respons/header leaderboard, checker, dan bukti run tetap di work dir untuk
-koordinator. Program entri hanya bergantung pada file yang ada di repo.
+koordinator. Bukti C10 sesi awal tetap tersimpan di
+`../last-slice-one-line-20261206-work/validation-euxwe0lx/results.json`.
+Program entri hanya bergantung pada file yang ada di repo.

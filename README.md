@@ -7,12 +7,13 @@
 Satu baris dari irisan pizza terakhir yang ditinggal di dalam kotak, dibuat
 untuk bounty [Last Slice, One Line di make.fun](https://make.fun/bounty/u-adzinsyariif-last-slice-one-line-12be72c5).
 
-> Aku irisan pizza terakhir yang ditinggal di kotak; dia bilang kenyang, menurunkan tutupnya, lalu menggigit kuku.
+> I'm the last pizza slice left in the box; they ate my pineapple. Apparently I was the packaging.
 
-**112 karakter teks; 113 karakter / 113 byte termasuk satu LF akhir.**
+**96 karakter teks; 97 karakter / 97 byte termasuk satu LF akhir.**
 Batas bounty adalah 140 karakter. `line.txt` dan `LINE.md` berisi byte yang
-sama, tanpa format Markdown. Riset, sepuluh kandidat, skor editorial, dan
-alasan pemilihan tersedia di [RESEARCH.md](RESEARCH.md).
+sama, tanpa format Markdown. Riset awal dengan sepuluh kandidat Indonesia
+dan uji lanjutan dengan delapan kandidat Inggris, skor editorial, serta
+alasan memilih E3 tersedia di [RESEARCH.md](RESEARCH.md#9-uji-bahasa-lanjutan--kandidat-inggris-dan-keputusan-revisi).
 Hasil empat pengujian Node 22 dan bukti byte tercatat di
 [VALIDATION.md](VALIDATION.md).
 

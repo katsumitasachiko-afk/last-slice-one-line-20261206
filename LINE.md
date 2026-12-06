@@ -1,1 +1,1 @@
-Aku irisan pizza terakhir yang ditinggal di kotak; dia bilang kenyang, menurunkan tutupnya, lalu menggigit kuku.
+I'm the last pizza slice left in the box; they ate my pineapple. Apparently I was the packaging.
